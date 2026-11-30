@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
-import { Outfit, Source_Sans_3 } from "next/font/google";
+import { Noto_Sans_Arabic, Outfit, Source_Sans_3 } from "next/font/google";
+import { LocaleAnnouncer } from "@/components/a11y/LocaleAnnouncer";
+import { SkipLink } from "@/components/a11y/SkipLink";
 import { JsonLd } from "@/components/JsonLd";
+import { I18nProvider } from "@/lib/i18n/context";
+import { localeBootstrapScript } from "@/lib/i18n/bootstrap-script";
 import { seoKeywords, site } from "@/lib/content";
 import "./globals.css";
 
@@ -19,6 +23,12 @@ const body = Source_Sans_3({
   weight: ["400", "500", "600", "700"],
 });
 
+const bodyAr = Noto_Sans_Arabic({
+  variable: "--font-body-ar",
+  subsets: ["arabic"],
+  weight: ["400", "500", "600", "700"],
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -27,13 +37,18 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: `${site.name} Portfolio`,
-  keywords: seoKeywords,
+  keywords: [...seoKeywords],
   authors: [{ name: site.name, url: siteUrl }],
   creator: site.name,
   publisher: site.name,
   category: "technology",
   alternates: {
     canonical: "/",
+    languages: {
+      en: siteUrl,
+      ar: siteUrl,
+      "x-default": siteUrl,
+    },
   },
   openGraph: {
     title: site.title,
@@ -41,6 +56,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: `${site.name} | Full Stack & Frontend Engineer Gulf`,
     locale: "en_AE",
+    alternateLocale: ["ar_AE"],
     type: "profile",
   },
   twitter: {
@@ -63,10 +79,24 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      dir="ltr"
+      className={`${display.variable} ${body.variable} ${bodyAr.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: localeBootstrapScript }}
+        />
+      </head>
       <body className="min-h-full flex flex-col font-sans">
-        <JsonLd />
-        {children}
+        <I18nProvider>
+          <SkipLink />
+          <LocaleAnnouncer />
+          <JsonLd />
+          {children}
+        </I18nProvider>
       </body>
     </html>
   );

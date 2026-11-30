@@ -1,20 +1,23 @@
-import { about, education, languages, markets, site } from "@/lib/content";
+"use client";
+
+import { SectionIntro } from "@/components/ui/SectionIntro";
+import { useI18n } from "@/lib/i18n/context";
 
 export function About() {
+  const { messages } = useI18n();
+  const { about, meta } = messages;
+
   return (
     <section className="section-pad border-t border-[var(--line)] bg-[var(--surface)]" id="about">
-      <div className="mx-auto max-w-6xl px-6 md:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 md:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
           <div>
-            <p className="section-kicker">About</p>
-            <h2 className="mt-3 max-w-2xl font-display text-3xl tracking-tight text-[var(--ink)] md:text-4xl">
-              {about.title}
-            </h2>
+            <SectionIntro kicker={about.kicker} title={about.title} />
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)] md:text-lg">
               {about.body}
             </p>
             <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm text-[var(--ink)]">
-              {markets.map((market) => (
+              {about.markets.map((market) => (
                 <li key={market} className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 bg-[var(--accent)]" aria-hidden="true" />
                   {market}
@@ -36,15 +39,17 @@ export function About() {
             </dl>
             <div className="border-t border-[var(--line)] pt-6">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
-                Education
+                {about.educationLabel}
               </p>
-              <p className="mt-2 text-base text-[var(--ink)]">{education.degree}</p>
-              <p className="mt-1 text-sm text-[var(--ink-muted)]">{education.school}</p>
+              <p className="mt-2 text-base text-[var(--ink)]">{about.degree}</p>
+              <p className="mt-1 text-sm text-[var(--ink-muted)]">{about.school}</p>
               <p className="mt-5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
-                Languages
+                {about.languagesLabel}
               </p>
-              <p className="mt-2 text-sm text-[var(--ink-muted)]">{languages.join(" · ")}</p>
-              <p className="mt-5 text-sm text-[var(--ink-muted)]">{site.location}</p>
+              <p className="mt-2 text-sm text-[var(--ink-muted)]">
+                {about.spokenLanguages.join(" · ")}
+              </p>
+              <p className="mt-5 text-sm text-[var(--ink-muted)]">{meta.location}</p>
             </div>
           </div>
         </div>
